@@ -12,3 +12,7 @@ Cloudflare Worker that returns your IP address and ISP, straight from Cloudflare
 npm install && npm test
 npx wrangler deploy
 ```
+
+## Deploys
+
+Pushes to `main` deploy automatically (Cloudflare Workers Builds). `npm test` runs in GitHub Actions on every push.
