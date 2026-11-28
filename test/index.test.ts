@@ -31,3 +31,18 @@ test("no cf data still answers", async () => {
   const r = handle(new Request("https://x.test/ip_and_isp"));
   assert.equal(await r.text(), "unknown - unknown\n");
 });
+
+test("page shows the extra edge data and escapes the browser's own strings", async () => {
+  const r = Object.assign(
+    new Request("https://x.test/", { headers: { accept: "text/html", "cf-connecting-ip": "2001:db8::1", "user-agent": "<script>x</script>", "accept-language": "de" } }),
+    { cf: { ...cf, continent: "EU", isEUCountry: "1", httpProtocol: "HTTP/3", tlsVersion: "TLSv1.3", clientTcpRtt: 12, postalCode: "60311", latitude: "50.11", longitude: "8.68" } },
+  );
+  const res = handle(r);
+  const t = await res.text();
+  for (const want of ["IPv6", "AS64500", "Europe · EU member", "HTTP/3", "TLSv1.3", "12 ms to edge", "60311", "50.11, 8.68", "&#60;script&#62;"]) assert.ok(t.includes(want), want);
+  assert.ok(!t.includes("<script>x"));
+  assert.match(res.headers.get("content-security-policy")!, /script-src 'nonce-/);
+  const j = await handle(Object.assign(new Request("https://x.test/json", { headers: { "cf-connecting-ip": "2001:db8::1" } }), { cf: { httpProtocol: "HTTP/3" } })).json<Record<string, unknown>>();
+  assert.equal(j.ip_version, "IPv6");
+  assert.equal(j.http_protocol, "HTTP/3");
+});
