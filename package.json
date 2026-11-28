@@ -1,16 +1,16 @@
 {
-  "private": true,
   "name": "what-is-my-ip",
-  "version": "1.0.0",
-  "description": "A template for kick starting a Cloudflare Workers project",
-  "main": "index.js",
+  "version": "0.0.0",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "format": "prettier --write '**/*.{js,css,json,md}'"
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "tsx --test test/*.test.ts"
   },
-  "author": "Justin Cichra <1342149+jrcichra@users.noreply.github.com>",
-  "license": "MIT",
   "devDependencies": {
-    "prettier": "^3.0.0"
+    "@cloudflare/workers-types": "^5.20261128.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.0.0",
+    "wrangler": "4.169.0"
   }
 }

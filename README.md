@@ -1,5 +1,14 @@
-# What-Is-My-Ip Cloudflare Worker
-Cloudflare worker that returns your IP address
+# what-is-my-ip
 
-# Try
-https://what-is-my-ip.jrcichra.workers.dev/
+Cloudflare Worker that returns your IP address and ISP, straight from Cloudflare's edge data (no external lookups, no storage).
+
+| Path | Result |
+|---|---|
+| `/` | Page in a browser, `ip - isp` for curl |
+| `/ip`, `/isp`, `/ip_and_isp` | Plain text |
+| `/json` | ip, isp, asn, country, region, city, timezone, colo |
+
+```bash
+npm install && npm test
+npx wrangler deploy
+```
