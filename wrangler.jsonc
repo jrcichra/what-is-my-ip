@@ -1,0 +1,9 @@
+{
+  "name": "what-is-my-ip",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // workers.dev is this Worker's only address
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}
